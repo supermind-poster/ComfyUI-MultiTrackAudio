@@ -5,12 +5,14 @@ version = "0.4.0"
 license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.10"
+classifiers = ["Operating System :: OS Independent"]
 dependencies = ["numpy", "soundfile"]
 
 [project.urls]
-Repository = "https://github.com/YOUR_NAME/ComfyUI-MultiTrackAudio"
+Repository = "https://github.com/supermind-poster/ComfyUI-MultiTrackAudio"
+Documentation = "https://github.com/supermind-poster/ComfyUI-MultiTrackAudio/blob/main/README.md"
+"Bug Tracker" = "https://github.com/supermind-poster/ComfyUI-MultiTrackAudio/issues"
 
 [tool.comfy]
-PublisherId = "your-publisher-id"
+PublisherId = "supermind"
 DisplayName = "MultiTrack Audio"
-Icon = ""
