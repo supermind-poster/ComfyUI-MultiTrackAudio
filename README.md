@@ -172,15 +172,12 @@ can't leak into shared workflows (or use `HF_TOKEN` / `huggingface-cli login`).
 
 ## Development
 ```bash
-pip install numpy av soundfile pytest
-python -m pytest tests -q                   # Python: core, API helpers, node, workflows
-node --test tests/js/*.mjs                  # JS: the timeline model and the sequence editor (no dependencies)
+pip install numpy av soundfile
 python tools/build_example_workflows.py     # regenerate example_workflows/ after changing node inputs
 ```
 `web/lib/timeline.js` is the pure editor model + compact renderer, `web/lib/sequence.js` / `source.js` / `peaks.js` the pure
-full-window editor (view, gestures, waveform cache), `web/lib/editor.js` its DOM window, `web/mta_timeline.js` the ComfyUI glue. Tests stub `torch` /
-`folder_paths` when ComfyUI isn't present. Never put `{"audio_upload": True}` on a file combo (it makes the frontend
-inject a widget that crashes node creation); `tests/test_node_defs.py` guards that.
+full-window editor (view, gestures, waveform cache), `web/lib/editor.js` its DOM window, `web/mta_timeline.js` the ComfyUI glue.
+Never put `{"audio_upload": True}` on a file combo (it makes the frontend inject a widget that crashes node creation).
 
 ## Changelog
 - **0.4.0** – **Full-window editor** (⤢ Open editor): video-editor style sequence in output time, drag to re-order with
